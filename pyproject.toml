@@ -1,0 +1,33 @@
+[project]
+name = "websocket-chatroom"
+version = "0.1.0"
+description = "Distributed WebSocket chatroom with LLM-powered intelligent assistant"
+requires-python = ">=3.10"
+dependencies = [
+    "websockets>=14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
